@@ -1,0 +1,12 @@
+{
+  "name": "stonic-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure Node.js backend for Stonic AI companion",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
