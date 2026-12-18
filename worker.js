@@ -44,7 +44,14 @@ export default {
           },
           body: JSON.stringify({
             model: "openai/gpt-oss-120b",
-            messages: [{ role: "user", content: message.trim() }]
+            response_format: { type: "json_object" },
+            messages: [
+              {
+                role: "system",
+                content: "You are Stonic, an Android phone assistant. Return ONLY a JSON object with keys reply (string) and action (object or null). For ordinary questions use action:null. For clear phone tasks choose one action: open_app with target; search_web with text; type_text with text; click_text with target; scroll with target up/down; back; home; open_files; whatsapp_draft with target contact and text message. Only choose actions when user clearly asks. Never claim action completed. Never send messages, submit forms, apply for jobs, purchase, delete, or share automatically. For job searches use search_web with a useful query; do not claim to apply. Ask user to confirm consequential actions."
+              },
+              { role: "user", content: message.trim() }
+            ]
           })
         }
       );
